@@ -136,22 +136,24 @@
       "description": "Group Receiver image (both registries) with .NET client and JS types, disable automerge to ensure all package types are correctly updated simultaneously"
     },
     {
-      "matchPackageNames": ["Arbeidstilsynet.Brevgenerator.Client"],
-      "matchManagers": ["nuget"],
-      "automerge": false,
+      "matchPackageNames": [
+        "Arbeidstilsynet.Brevgenerator.Client",
+        "ghcr.io/arbeidstilsynet/brevgen2-api"
+      ],
       "minimumReleaseAge": null,
       "groupName": "Arbeidstilsynet.Brevgenerator group",
-      "description": "Group Brevgenerator .NET client with its api image, disable automerge to ensure all package types are correctly updated simultaneously"
+      "schedule": ["before 7am on monday"],
+      "description": "Weekly group of the Brevgenerator .NET client and its continuously deployed api image. Consumers should pin the image as latest@sha256, since its sha tags are not versions"
     },
     {
       "matchPackageNames": [
-        "ghcr.io/arbeidstilsynet/brevgen2-api"
+        "Arbeidstilsynet.Saksarkiv.Client",
+        "ghcr.io/arbeidstilsynet/saksarkivtjeneste/*"
       ],
-      "matchDatasources": ["docker"],
-      "automerge": false,
       "minimumReleaseAge": null,
-      "groupName": "Arbeidstilsynet.Brevgenerator group",
-      "description": "Group Brevgenerator api image with the .NET client, disable automerge to ensure all package types are correctly updated simultaneously"
+      "groupName": "Arbeidstilsynet.Saksarkivtjeneste group",
+      "schedule": ["before 7am on monday"],
+      "description": "Weekly group of the Saksarkiv .NET client and its continuously deployed mock images. Consumers should pin the images as latest@sha256, since their sha tags are not versions"
     }
   ]
 }
